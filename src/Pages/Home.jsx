@@ -75,8 +75,9 @@ function Home({ darkMode }) {
         </h2>
 
         <p className="hero-description">
-          I am a BSc (Hons) Computing student passionate about software
-          development, web technologies, and cybersecurity.
+           I am a BSc (Hons) Computing graduate passionate about software
+  development, web technologies, artificial intelligence, and
+  cybersecurity.
         </p>
         <motion.div 
           className="hero-social"

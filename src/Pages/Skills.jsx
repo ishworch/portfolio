@@ -1,5 +1,7 @@
+
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { Icon } from '@iconify/react';
 
 function Skills({ darkMode }) {
   const [ref, inView] = useInView({
@@ -8,20 +10,20 @@ function Skills({ darkMode }) {
   });
 
   const skills = [
-    { name: "JavaScript", icon: "⚡" },
-    { name: "React", icon: "⚛️" },
-    { name: "Python", icon: "🐍" },
-    { name: "Canva", icon: "🎨" },
-    { name: "Node.js", icon: "🚀" },
-    { name: "MongoDB", icon: "🍃" },
-    { name: "MySQL", icon: "🗄️" },
-    { name: "Git", icon: "📊" },
-    { name: "Figma", icon: "🎯" },
-    { name: "Cybersecurity", icon: "🔒" }
+    { name: "JavaScript", icon: "catppuccin:javascript" },
+    { name: "React", icon: "devicon:react" },
+    { name: "Python", icon: "catppuccin:python" },
+    { name: "Canva", icon: "thesvg-color:canva" },
+    { name: "Node.js", icon: "selfhst:node-js" },
+    { name: "MongoDB", icon: "thesvg-color:mongo-express" },
+    { name: "MySQL", icon: "bxl:my-sql" },
+    { name: "Git", icon: "catppuccin:git" },
+    { name: "Figma", icon: "catppuccin:figma" },
+    { name: "Cybersecurity", icon: "pixel:cybersecurity" }
   ];
 
   return (
-    <motion.section 
+    <motion.section
       className={`page-section skills-section ${darkMode ? 'dark-section' : ''}`}
       id="skills"
       ref={ref}
@@ -33,7 +35,7 @@ function Skills({ darkMode }) {
         <p>What I Work With</p>
       </div>
 
-      <motion.div 
+      <motion.div
         className="skills-grid"
         initial="hidden"
         animate={inView ? "visible" : "hidden"}
@@ -46,9 +48,9 @@ function Skills({ darkMode }) {
         }}
       >
         {skills.map((skill, index) => (
-          <motion.div 
+          <motion.div
             className="skill-card"
-            key={index}
+            key={skill.name}
             variants={{
               hidden: { opacity: 0, scale: 0.8 },
               visible: { opacity: 1, scale: 1 }
@@ -56,7 +58,12 @@ function Skills({ darkMode }) {
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >
-            <span className="skill-icon">{skill.icon}</span>
+            <Icon
+              icon={skill.icon}
+              className="skill-icon"
+              width="40"
+              height="40"
+            />
             <h3>{skill.name}</h3>
           </motion.div>
         ))}

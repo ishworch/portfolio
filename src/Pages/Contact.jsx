@@ -33,7 +33,7 @@ function Contact({ darkMode }) {
           </p>
 
           <div className="contact-item">
-            <strong>📧 Email</strong>
+            <strong>Email</strong>
             <p>
               <a href="mailto:ishworchalise@gmail.com">
                 ishworchalise1@gmail.com
@@ -42,12 +42,12 @@ function Contact({ darkMode }) {
           </div>
 
           <div className="contact-item">
-            <strong>📍 Location</strong>
+            <strong>Location</strong>
             <p>Kathmandu, Nepal</p>
           </div>
 
           <div className="contact-item">
-            <strong>🔗 Social</strong>
+            <strong>Social</strong>
             <div className="social-links">
               <a 
                 href="https://www.linkedin.com/in/ishwor-chalise-036574293/" 
@@ -82,7 +82,7 @@ function Contact({ darkMode }) {
           transition={{ duration: 0.6 }}
         >
           <div className="contact-card">
-            <h3>📬 Get in Touch</h3>
+            <h3>Get in Touch</h3>
             <p>
               I'm always open to new opportunities, collaborations, or just a friendly chat.
               Feel free to reach out to me via email or connect with me on social media.

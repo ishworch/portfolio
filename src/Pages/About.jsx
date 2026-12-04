@@ -81,27 +81,27 @@ function About({ darkMode }) {
 
           {/* Education */}
           <div className="info-card">
-            <h3>🎓 Education</h3>
+            <h3>Education</h3>
             <p>BSc (Hons) Computing</p>
             <small>Herald College Kathmandu</small>
           </div>
 
           {/* Experience */}
           <div className="info-card">
-            <h3>💼 Experience</h3>
+            <h3>Experience</h3>
             <p>Software Development Projects</p>
             <small>Web & Application Development</small>
           </div>
 
           {/* Location */}
           <div className="info-card">
-            <h3>📍 Location</h3>
+            <h3>Location</h3>
             <p>Kathmandu, Nepal</p>
           </div>
 
           {/* Skills */}
           <div className="skills-progress">
-            <h3>💡 Skills</h3>
+            <h3>Skills</h3>
 
             <div className="skills-list">
               {skills.map((skill, index) => (

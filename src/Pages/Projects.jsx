@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -35,27 +36,24 @@ function Projects({ darkMode }) {
       ]
     },
     {
-  title: "SAN - Official Business Website",
-  description:
-    "A modern and responsive business website developed for SAN Restro & Party Venue to establish its online presence. The website showcases the company's restaurant services, event hall rental facilities, venue images, videos, and essential business information, helping customers explore the venue and connect for bookings.",
-
-  technologies: "React • JavaScript • CSS • Vite",
-
-  category: "Web Development",
-preview: "https://sanrestroandpartyvenue.com.np",
-  features: [
-    "Business Introduction & Overview",
-    "Restaurant & Event Hall Information",
-    "Contact Information & Booking Details",
-    "Google Maps Integration",
-    "Image Gallery & Video Showcase",
-    "Responsive Design for All Devices",
-    "Smooth Scrolling Navigation",
-    "Interactive Navigation Bar",
-    "Online Business Presence",
-    "Social Media Integration"
-  ]
-},
+      title: "SAN - Official Business Website",
+      description: "A modern and responsive business website developed for SAN Restro & Party Venue to establish its online presence. The website showcases the company's restaurant services, event hall rental facilities, venue images, videos, and essential business information, helping customers explore the venue and connect for bookings.",
+      technologies: "React • JavaScript • CSS • Vite",
+      category: "Web Development",
+      preview: "https://sanrestroandpartyvenue.com.np",
+      features: [
+        "Business Introduction & Overview",
+        "Restaurant & Event Hall Information",
+        "Contact Information & Booking Details",
+        "Google Maps Integration",
+        "Image Gallery & Video Showcase",
+        "Responsive Design for All Devices",
+        "Smooth Scrolling Navigation",
+        "Interactive Navigation Bar",
+        "Online Business Presence",
+        "Social Media Integration"
+      ]
+    },
     {
       title: "Air Paint Pro",
       description: "A computer vision application that allows users to draw in the air using hand gestures detected through a webcam.",
@@ -124,19 +122,19 @@ preview: "https://sanrestroandpartyvenue.com.np",
       ]
     },
     {
-  title: "AI-Based Bank Truck Route Optimization",
-  description: "A Unity-based route optimization project that helps bank trucks travel from three different starting locations to a designated drop-off point and return to their original locations. The system considers previously travelled routes to support efficient route selection.",
-  technologies: "Unity • C# • Artificial Intelligence",
-  category: "AI/ML",
-  github: "https://github.com/ishworch/BankTruck.git",
-  features: [
-    "Three Different Starting Locations",
-    "Shortest and Easiest Route Selection",
-    "Previously Travelled Route Consideration",
-    "Drop-Off Route Planning",
-    "Return-to-Origin Route Planning"
-  ]
-},
+      title: "AI-Based Bank Truck Route Optimization",
+      description: "A Unity-based route optimization project that helps bank trucks travel from three different starting locations to a designated drop-off point and return to their original locations. The system considers previously travelled routes to support efficient route selection.",
+      technologies: "Unity • C# • Artificial Intelligence",
+      category: "Machine Learning",
+      github: "https://github.com/ishworch/BankTruck.git",
+      features: [
+        "Three Different Starting Locations",
+        "Shortest and Easiest Route Selection",
+        "Previously Travelled Route Consideration",
+        "Drop-Off Route Planning",
+        "Return-to-Origin Route Planning"
+      ]
+    },
     {
       title: "Weatheria - Weather Application",
       description: "A web-based weather application that provides weather information using PHP, MySQL, and a clean user interface.",
@@ -207,7 +205,7 @@ preview: "https://sanrestroandpartyvenue.com.np",
   const filteredProjects =
     filter === 'All'
       ? projects
-      : projects.filter((p) => p.category === filter);
+      : projects.filter((project) => project.category === filter);
 
   return (
     <section
@@ -235,10 +233,8 @@ preview: "https://sanrestroandpartyvenue.com.np",
         ))}
       </div>
 
-      <motion.div
-        className="projects-grid"
-        layout
-      >
+      {/* Projects Grid */}
+      <motion.div className="projects-grid" layout>
         <AnimatePresence>
           {filteredProjects.map((project, index) => (
             <motion.div
@@ -255,7 +251,7 @@ preview: "https://sanrestroandpartyvenue.com.np",
               layout
             >
               <div className="project-number">
-                {String(index + 1).padStart(2, "0")}
+                {String(index + 1).padStart(2, '0')}
               </div>
 
               <h2>{project.title}</h2>
@@ -268,8 +264,15 @@ preview: "https://sanrestroandpartyvenue.com.np",
 
               <span>{project.technologies}</span>
 
+              {/* Project Action Buttons */}
               <div className="project-buttons">
-                <button className="project-btn">
+                <button
+                  className="project-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedProject(project);
+                  }}
+                >
                   View Project →
                 </button>
 
@@ -283,24 +286,26 @@ preview: "https://sanrestroandpartyvenue.com.np",
                   >
                     GitHub ↗
                   </a>
-                  
+                )}
+
+                {project.preview && (
+                  <a
+                    href={project.preview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="preview-btn"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Live Preview ↗
+                  </a>
                 )}
               </div>
-              {project.preview && (
-  <a
-    href={project.preview}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-         Live Preview
-  </a>
-)}
             </motion.div>
           ))}
         </AnimatePresence>
       </motion.div>
 
-      {/* Modal */}
+      {/* Project Details Modal */}
       {selectedProject && (
         <div
           className="modal-overlay"
@@ -330,21 +335,34 @@ preview: "https://sanrestroandpartyvenue.com.np",
 
             <h3>Features</h3>
             <ul>
-              {selectedProject.features.map((feature, i) => (
-                <li key={i}>{feature}</li>
+              {selectedProject.features.map((feature, index) => (
+                <li key={index}>{feature}</li>
               ))}
             </ul>
 
-            {selectedProject.github && (
-              <a
-                href={selectedProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="github-modal-btn"
-              >
-                View on GitHub ↗
-              </a>
-            )}
+            <div className="project-links">
+              {selectedProject.github && (
+                <a
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="github-modal-btn"
+                >
+                  View on GitHub ↗
+                </a>
+              )}
+
+              {selectedProject.preview && (
+                <a
+                  href={selectedProject.preview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="preview-btn"
+                >
+                  Live Preview ↗
+                </a>
+              )}
+            </div>
           </div>
         </div>
       )}
@@ -353,4 +371,3 @@ preview: "https://sanrestroandpartyvenue.com.np",
 }
 
 export default Projects;
-
